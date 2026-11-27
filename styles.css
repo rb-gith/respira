@@ -92,6 +92,14 @@ main {
   background: var(--card); color: var(--soft);
 }
 .chip[aria-pressed="true"] { background: var(--accent); color: var(--hint); }
+/* Breathing view: everything but the circle and the word fades out; nothing moves. */
+.bar, .how, .count, .left, .chips, .link { transition: opacity 0.5s ease; }
+#session.focus .bar, #session.focus .how, #session.focus .count,
+#session.focus .left, #session.focus .chips, #session.focus .link { opacity: 0; pointer-events: none; }
+.pause-hint { margin: 6px 0 0; font-size: 13px; color: var(--soft); min-height: 20px; opacity: 0; transition: opacity 0.8s ease; }
+.pause-hint.show { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .bar, .how, .count, .left, .chips, .link, .pause-hint { transition: none; } }
+
 .link { margin-top: 6px; font-size: 14px; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; min-height: 21px; }
 
 /* ---------- Info sheet ---------- */
@@ -107,6 +115,7 @@ main {
 .sheet h2 { margin: 0 0 10px; font-size: 22px; }
 .sheet p, .about { font-size: 15px; }
 .about { padding-left: 18px; margin: 10px 0; }
-.about li { margin-bottom: 6px; }
+.about li { margin-bottom: 10px; }
+.src { display: block; margin-top: 2px; font-size: 12px; color: var(--soft); }
 .safety { color: var(--soft); font-size: 14px !important; }
 .btn { width: 100%; margin-top: 10px; padding: 14px; border-radius: 16px; background: var(--bg); font-weight: 600; }

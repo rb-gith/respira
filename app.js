@@ -12,7 +12,7 @@ const EXERCISES = [
   {
     id: 'sigh',
     col: ['#8FB59A', '#9CC7A7'], col2: ['#7FB9AE', '#8FCBBE'], R: 96,
-    ph: [['in', 2, .45, .85, 'in'], ['topUp', 1, .85, 1, null], ['outLong', 6, 1, .45, 'out']],
+    ph: [['in', 2, .45, .85, 'in'], ['topUp', 1, .85, 1, null], ['out', 6, 1, .45, 'out']],
     durs: [60, 180, 300, 600], def: 300,
   },
   {
@@ -143,7 +143,7 @@ $('list').addEventListener('click', e => {
 });
 
 /* ---------- Session ---------- */
-const S = { ex: null, dur: 0, total: 0, t: 0, run: false, done: false, w: 0, last: 0, key: -1, raf: 0 };
+const S = { ex: null, dur: 0, total: 0, t: 0, run: false, done: false, w: 0, last: 0, key: -1, raf: 0, hint: 0 };
 const cycleLen = ex => ex.ph.reduce((a, p) => a + p[1], 0);
 
 function openSession(ex) {
@@ -201,6 +201,7 @@ function toggle() {
   audio(); // unlock sound on the first tap
   if (S.done) { S.t = 0; S.done = false; S.key = -1; }
   S.run = !S.run;
+  if (S.run) S.hint = 4; // "Tap the circle to pause" shows for the first few seconds
   keepAwake(S.run);
 }
 $('tap').addEventListener('click', toggle);
@@ -220,6 +221,9 @@ function paint(s) {
 
 function ui(label, count) {
   const st = state(), small = !!S.ex.path;
+  /* While breathing, only the circle and the breathing word stay; tap to pause and the rest comes back. */
+  $('session').classList.toggle('focus', st === 'run');
+  $('pause-hint').classList.toggle('show', st === 'run' && S.hint > 0);
   /* The shape can be very small on 4-7-8 and box, so those use symbols that always fit inside it. */
   $('hint').textContent = st === 'idle' ? t(small ? 'tap' : 'tapStart') : st === 'paused' ? (small ? '▶︎' : t('tapResume')) : st === 'done' ? (small ? '↻' : t('again')) : '';
   $('phase').textContent = st === 'paused' ? t('paused') : st === 'done' ? t('done') : st === 'run' ? label : '';
@@ -265,7 +269,7 @@ function draw() {
 function loop(now) {
   const dt = Math.min(0.1, (now - S.last) / 1000);
   S.last = now;
-  if (S.run) S.t += dt;
+  if (S.run) { S.t += dt; S.hint = Math.max(0, S.hint - dt); }
   S.w += dt * (S.run ? 1 : 0.4);
   draw();
   S.raf = requestAnimationFrame(loop);

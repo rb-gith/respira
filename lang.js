@@ -10,6 +10,8 @@ const T = {
     tagline: 'Breathe slowly. Feel better.',
     madeBy: 'made by gionzana',
     coffee: '☕ buy me a coffee',
+    moreApps: 'find more',
+    moreAppsLink: 'apps by me',
     aboutBtn: 'About these exercises',
     language: 'Language',
     back: 'Back to exercises',
@@ -19,7 +21,6 @@ const T = {
     in: 'Breathe in',
     topUp: 'Top-up breath in',
     out: 'Breathe out',
-    outLong: 'Long breath out',
     hold: 'Hold',
     belly: 'Breathe slowly into your belly',
 
@@ -27,6 +28,7 @@ const T = {
     tapStart: 'Tap to start',
     resume: 'Resume',
     tapResume: 'Tap to resume',
+    tapPause: 'Tap the circle to pause',
     again: 'Again',
     paused: 'Paused',
     done: 'Well done 🌿',
@@ -38,13 +40,13 @@ const T = {
     cycles: 'cycles',
 
     aboutTitle: 'About Respira',
-    aboutIntro: 'Slow breathing with a long, gentle exhale helps the body shift into its calm, resting mode. Five minutes a day is a good start.',
+    aboutIntro: 'Slow breathing with a long, gentle exhale helps the body shift into its calm, resting mode. Five minutes a day is a good start.<small class="src">Source: Fincham et al., Scientific Reports, 2023</small>',
     about: `
-      <li><b>Cyclic sighing</b>: in a 2023 Stanford study, 5 minutes a day improved mood and slowed breathing more than mindfulness meditation.</li>
-      <li><b>4-7-8</b>: the long exhale is what helps the heart rate settle.</li>
-      <li><b>Resonance</b>: about 5.5 breaths a minute, a pace linked to higher heart rate variability.</li>
-      <li><b>Box</b>: four equal steps, used to stay steady under stress.</li>
-      <li><b>Belly</b>: slow breathing into the belly, studied for lowering stress.</li>`,
+      <li><b>Cyclic sighing</b>: in a 2023 Stanford study, 5 minutes a day improved mood and slowed breathing more than mindfulness meditation.<small class="src">Source: Balban et al., Cell Reports Medicine, 2023</small></li>
+      <li><b>4-7-8</b>: a long, slow exhale; your heart naturally slows a little each time you breathe out.<small class="src">Source: Soos &amp; McComb, StatPearls, 2022</small></li>
+      <li><b>Resonance</b>: about 5.5 breaths a minute, a pace linked to higher heart rate variability.<small class="src">Source: Lin et al., International Journal of Psychophysiology, 2014</small></li>
+      <li><b>Box</b>: four equal steps, used to stay steady under stress.<small class="src">Source: Cleveland Clinic, 2021</small></li>
+      <li><b>Belly</b>: slow breathing into the belly, studied for lowering stress.<small class="src">Source: Hopper et al., JBI Database of Systematic Reviews and Implementation Reports, 2019</small></li>`,
     safety: 'Stop if you feel dizzy or light-headed, and breathe normally. Skip the breath holds if you are pregnant or have a heart or lung condition. Respira is not a substitute for medical advice.',
     help: 'Tap the circle to start or pause. The 🔔 button turns gentle sound cues on or off.',
     close: 'Close',
@@ -77,6 +79,8 @@ const T = {
     tagline: 'Respira piano. Stai meglio.',
     madeBy: 'creata da gionzana',
     coffee: '☕ offrimi un caffè',
+    moreApps: 'trova altre',
+    moreAppsLink: 'mie app',
     aboutBtn: 'Informazioni su questi esercizi',
     language: 'Lingua',
     back: 'Torna agli esercizi',
@@ -86,7 +90,6 @@ const T = {
     in: 'Inspira',
     topUp: 'Inspira ancora un po’',
     out: 'Espira',
-    outLong: 'Espira a lungo',
     hold: 'Trattieni',
     belly: 'Respira lentamente con la pancia',
 
@@ -94,6 +97,7 @@ const T = {
     tapStart: 'Inizia',
     resume: 'Riprendi',
     tapResume: 'Riprendi',
+    tapPause: 'Tocca il cerchio per mettere in pausa',
     again: 'Ancora',
     paused: 'In pausa',
     done: 'Ben fatto 🌿',
@@ -105,13 +109,13 @@ const T = {
     cycles: 'cicli',
 
     aboutTitle: 'Informazioni su Respira',
-    aboutIntro: 'Respirare lentamente, con un’espirazione lunga e dolce, aiuta il corpo a entrare in uno stato di calma e riposo. Cinque minuti al giorno sono un buon inizio.',
+    aboutIntro: 'Respirare lentamente, con un’espirazione lunga e dolce, aiuta il corpo a entrare in uno stato di calma e riposo. Cinque minuti al giorno sono un buon inizio.<small class="src">Fonte: Fincham et al., Scientific Reports, 2023</small>',
     about: `
-      <li><b>Sospiro ciclico</b>: in uno studio di Stanford del 2023, 5 minuti al giorno hanno migliorato l’umore e rallentato il respiro più della meditazione mindfulness.</li>
-      <li><b>4-7-8</b>: è la lunga espirazione ad aiutare il battito a rallentare.</li>
-      <li><b>Risonante</b>: circa 5,5 respiri al minuto, un ritmo associato a una maggiore variabilità della frequenza cardiaca.</li>
-      <li><b>Quadrata</b>: quattro tempi uguali, usati per mantenere la calma sotto stress.</li>
-      <li><b>Addominale</b>: respiro lento con la pancia, studiato per ridurre lo stress.</li>`,
+      <li><b>Sospiro ciclico</b>: in uno studio di Stanford del 2023, 5 minuti al giorno hanno migliorato l’umore e rallentato il respiro più della meditazione mindfulness.<small class="src">Fonte: Balban et al., Cell Reports Medicine, 2023</small></li>
+      <li><b>4-7-8</b>: un’espirazione lunga e lenta; il cuore rallenta un po’ ogni volta che espiri.<small class="src">Fonte: Soos &amp; McComb, StatPearls, 2022</small></li>
+      <li><b>Risonante</b>: circa 5,5 respiri al minuto, un ritmo associato a una maggiore variabilità della frequenza cardiaca.<small class="src">Fonte: Lin et al., International Journal of Psychophysiology, 2014</small></li>
+      <li><b>Quadrata</b>: quattro tempi uguali, usati per mantenere la calma sotto stress.<small class="src">Fonte: Cleveland Clinic, 2021</small></li>
+      <li><b>Addominale</b>: respiro lento con la pancia, studiato per ridurre lo stress.<small class="src">Fonte: Hopper et al., JBI Database of Systematic Reviews and Implementation Reports, 2019</small></li>`,
     safety: 'Fermati se hai le vertigini o ti senti la testa leggera, e torna a respirare normalmente. Non trattenere il respiro se sei in gravidanza o hai problemi cardiaci o polmonari. Respira non sostituisce il parere di un medico.',
     help: 'Tocca il cerchio per iniziare o mettere in pausa. Il pulsante 🔔 attiva o disattiva i segnali sonori.',
     close: 'Chiudi',
